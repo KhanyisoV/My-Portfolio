@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khanyiso Vabaza - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #475569, #1e293b);
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            text-transform: capitalize;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #1e293b;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #1e293b;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .hero-content h2 {
+            font-size: 2rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: #475569;
+            font-size: 1.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #1e293b;
+            transform: translateY(-3px);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #1e293b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1e293b;
+            border: 2px solid #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            margin-top: 3rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: #94a3b8;
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1e293b;
+        }
+
+        /* About Section */
+        .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-icons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-icon {
+            text-align: center;
+        }
+
+        .about-icon i {
+            font-size: 2.5rem;
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-icon p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            color: #475569;
+        }
+
+        .skill-item::before {
+            content: "•";
+            color: #475569;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .project-image i {
+            font-size: 3rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .project-image p {
+            color: #64748b;
+            text-align: center;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .project-tech {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+
+        .project-link {
+            color: #475569;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: #1e293b;
+        }
+
+        /* Certifications Section */
+        #certifications {
+            background: white;
+        }
+
+        .cert-slideshow {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cert-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/2;
+            background: #e2e8f0;
+        }
+
+        .cert-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .cert-image-container img.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .cert-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .cert-nav:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .cert-nav.prev {
+            left: 1rem;
+        }
+
+        .cert-nav.next {
+            right: 1rem;
+        }
+
+        .cert-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .cert-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cert-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        .cert-counter {
+            text-align: center;
+            color: #64748b;
+            margin-top: 1rem;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .cert-card i {
+            color: #475569;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .cert-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .cert-info p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-intro p {
+            font-size: 1.1rem;
+            color: #475569;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-method {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            background: #e2e8f0;
+            transform: translateY(-5px);
+        }
+
+        .contact-method i {
+            font-size: 2.5rem;
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+
+        .contact-method:hover i {
+            color: #1e293b;
+        }
+
+        .contact-method h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-method p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .contact-details {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .contact-details p {
+            color: #475569;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .footer-social a {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                display: none;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">KV</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Khanyiso Vabaza</h1>
+            <h2>Junior IT Developer</h2>
+            <p>Certified IT professional with expertise in cybersecurity, web development, and networking. Passionate about creating secure, efficient, and user-friendly solutions.</p>
+            
+            <div class="social-links">
+                <a href="mailto:khanyisovabaza@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://za.linkedin.com/in/khanyiso-vabaza-761905212" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/KhanyisoV" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <button class="btn btn-secondary" onclick="downloadCV()">
+                    <i class="fas fa-download"></i> Download CV
+                </button>
+            </div>
+
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>I'm a motivated IT professional currently pursuing my Bachelor of Information Technology at Nelson Mandela University in Gqeberha, with expected graduation in 2025.</p>
+                
+                <p>My journey in technology has been marked by continuous learning and achievement, earning certifications from industry leaders including Cisco, IBM, and HP. I specialize in cybersecurity, web development, and networking solutions.</p>
+                
+                <p>I'm passionate about leveraging technology to solve real-world problems and am seeking a challenging IT internship role where I can apply my technical skills, problem-solving abilities, and collaborative mindset.</p>
+
+                <div class="about-icons">
+                    <div class="about-icon">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Security</p>
+                    </div>
+                    <div class="about-icon">
+                        <i class="fas fa-code"></i>
+                        <p>Development</p>
+                    </div>
+                    <div class="about-icon">
+                        <i class="fas fa-network-wired"></i>
+                        <p>Networking</p>
+                    </div>
+                    <div class="about-icon">
+                        <i class="fas fa-globe"></i>
+                        <p>Web Tech</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Languages</h3>
+                    <div class="skill-item">Java</div>
+                    <div class="skill-item">C#</div>
+                    <div class="skill-item">Python</div>
+                    <div class="skill-item">JavaScript</div>
+                    <div class="skill-item">HTML/CSS</div>
+                    <div class="skill-item">SQL</div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Frameworks</h3>
+                    <div class="skill-item">.NET</div>
+                    <div class="skill-item">ASP.NET</div>
+                    <div class="skill-item">ASP.NET Core</div>
+                    <div class="skill-item">React.js</div>
+                    <div class="skill-item">Node.js</div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Cybersecurity</h3>
+                    <div class="skill-item">Threat Identification</div>
+                    <div class="skill-item">Security Protocols</div>
+                    <div class="skill-item">Data Protection</div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Networking</h3>
+                    <div class="skill-item">Cisco Systems</div>
+                    <div class="skill-item">IoT Concepts</div>
+                    <div class="skill-item">Network Fundamentals</div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Web Development</h3>
+                    <div class="skill-item">Responsive Design</div>
+                    <div class="skill-item">UI/UX</div>
+                    <div class="skill-item">Website Metrics</div>
+                    <div class="skill-item">REST APIs</div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Tools & OS</h3>
+                    <div class="skill-item">Linux</div>
+                    <div class="skill-item">Android Studio</div>
+                    <div class="skill-item">Git</div>
+                    <div class="skill-item">Visual Studio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="src/PYTHON.JPG" alt="">
+                    </div>
+                    <div class="project-content">
+                        <h3>Clinical Decision Support System (CDSS)</h3>
+                        <p class="project-tech">React.js, ASP.NET WEB API, Python </p>
+                        <p>Developed a back-end system using ASP.NET Web API to provide clinical decision support. <br>
+                        o System for healthcare sector to help doctors predict diagnosis using Machine Learning system. <br>
+                        o Showcases experience with API development, system integration, and building 
+                        applications for a specialized domain.</p>
+                        <a href="https://github.com/KhanyisoV/Clinical-Decision-Support-System.git" class="project-link">View Details <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="src/JS.JPG" alt="">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-Commerce Website</h3>
+                        <p class="project-tech">HTML, CSS, JavaScript</p>
+                        <p>o Designed and developed a responsive front-end for an online store using HTML, 
+                            CSS, and JavaScript, featuring product listings and an interactive shopping cart. <br> 
+                            o Engineered a clean, user-friendly interface to ensure smooth and engaging 
+                            customer experience, demonstrating core web development proficiency. </p>
+                        <a href="https://github.com/KhanyisoV/E-commerce.git" class="project-link">View Details <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="src/JAVA.JPG" alt="">
+                        
+                    </div>
+                    <div class="project-content">
+                        <h3>University Course Enrolment App</h3>
+                        <p class="project-tech">Java, Android Studio</p>
+                        <p>o Developed a mobile application in Android Studio using Java to digitize and 
+                            streamline the university course registration process. <br> 
+                            o Implemented a simple UI for students to input details and select courses, 
+                            making enrolment quicker, more organized, and mobile-accessible. <br> 
+                            o CRUD operations (API's) Task Management App.</p>
+                        <a href="" class="project-link">View Details <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="src/CISCO.JPG" alt="">
+                       
+                    </div>
+                    <div class="project-content">
+                        <h3> IoT environment</h3>
+                        <p class="project-tech">Python, Cisco </p>
+                        <p>o Responsive office environment for that uses smart devices to interact 
+                            with humans <br>
+                            o Uses special devices such as sensors to automate processes. </p>
+                        <a href="src/dp calculator.mp4" class="project-link">View Details <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            
+            <!-- Certificate Slideshow -->
+            <div class="cert-slideshow">
+                <div class="cert-image-container" id="certContainer">
+                    <img src="src/Web Dev fundamentals.PNG" alt="Certificate 1" class="active">
+                    <img src="src/Cisco - intro to cyber.PNG" alt="Certificate 2">
+                    <img src="src/Cisco - intro IoT.PNG" alt="Certificate 3">
+                    <img src="src/Effective Business Websites.PNG" alt="Certificate 4">
+                    <img src="src/IT for Businesses.PNG" alt="Certificate 5">
+                    <img src="src/IT for Businesses.PNG" alt="Certificate 6">
+                    <img src="src/Linux essentials.PNG" alt="Certificate 7">
+                </div>
+                <button class="cert-nav prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="cert-nav next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+                <div class="cert-dots" id="certDots"></div>
+            </div>
+            <p class="cert-counter"><span id="certCurrent">1</span> / <span id="certTotal">7</span></p>
+
+            <!-- Certifications List -->
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <i class="fas fa-award"></i>
+                    <div class="cert-info">
+                        <h3>IBM Cybersecurity Fundamentals</h3>
+                        <p>IBM SkillsBuild</p>
+                        <p>Sep 2025</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fas fa-award"></i>
+                    <div class="cert-info">
+                        <h3>IBM Web Development Fundamentals</h3>
+                        <p>IBM SkillsBuild</p>
+                        <p>Sep 2025</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fas fa-award"></i>
+                    <div class="cert-info">
+                        <h3>Cisco Introduction to Cybersecurity</h3>
+                        <p>Cisco Networking Academy</p>
+                        <p>Feb 2024</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fas fa-award"></i>
+                    <div class="cert-info">
+                        <h3>HP LIFE - IT for Business Success</h3>
+                        <p>HP Foundation</p>
+                        <p>Sep 2025</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fas fa-award"></i>
+                    <div class="cert-info">
+                        <h3>HP LIFE - Effective Business Websites</h3>
+                        <p>HP Foundation</p>
+                        <p>Sep 2025</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fas fa-award"></i>
+                    <div class="cert-info">
+                        <h3>Cisco Introduction to IoT</h3>
+                        <p>Cisco Networking Academy</p>
+                        <p>Jun 2021</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fas fa-award"></i>
+                    <div class="cert-info">
+                        <h3>NDG Linux Unhatched</h3>
+                        <p>Cisco Networking Academy</p>
+                        <p>Jun 2021</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-intro">
+                    <p>I'm always open to discussing new opportunities, collaborations, or just having a chat about technology. Feel free to reach out through any of the channels below!</p>
+                </div>
+
+                <div class="contact-methods">
+                    <a href="mailto:khanyisovabaza@gmail.com" class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>khanyisovabaza@gmail.com</p>
+                    </a>
+
+                    <a href="https://za.linkedin.com/in/khanyiso-vabaza-761905212" target="_blank" rel="noopener noreferrer" class="contact-method">
+                        <i class="fab fa-linkedin"></i>
+                        <h3>LinkedIn</h3>
+                        <p>Connect with me</p>
+                    </a>
+
+                    <a href="https://github.com/KhanyisoV" target="_blank" rel="noopener noreferrer" class="contact-method">
+                        <i class="fab fa-github"></i>
+                        <h3>GitHub</h3>
+                        <p>View my projects</p>
+                    </a>
+                </div>
+
+                <div class="contact-details">
+                    <p><strong>Phone:</strong> +27 63 848 9336</p>
+                    <p><strong>Location:</strong> South Africa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Khanyiso Vabaza. All rights reserved.</p>
+        <div class="footer-social">
+            <a href="mailto:khanyisovabaza@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://za.linkedin.com/in/khanyiso-vabaza-761905212" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/KhanyisoV" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', function() {
+            var scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Mobile Menu Toggle
+        var menuToggle = document.getElementById('menuToggle');
+        var navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            var icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Active Navigation Link
+        var sections = document.querySelectorAll('section');
+        var navLinksItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', function() {
+            var current = '';
+            sections.forEach(function(section) {
+                var sectionTop = section.offsetTop;
+                var sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksItems.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Certificate Slideshow
+        var currentSlide = 0;
+        var slides = document.querySelectorAll('.cert-image-container img');
+        var totalSlides = slides.length;
+        var dotsContainer = document.getElementById('certDots');
+
+        // Create dots
+        for (var i = 0; i < totalSlides; i++) {
+            var dot = document.createElement('button');
+            dot.classList.add('cert-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.setAttribute('data-index', i);
+            dot.addEventListener('click', function() {
+                goToSlide(parseInt(this.getAttribute('data-index')));
+            });
+            dotsContainer.appendChild(dot);
+        }
+
+        function showSlide(n) {
+            if (n >= totalSlides) currentSlide = 0;
+            if (n < 0) currentSlide = totalSlides - 1;
+            
+            slides.forEach(function(slide) {
+                slide.classList.remove('active');
+            });
+            document.querySelectorAll('.cert-dot').forEach(function(dot) {
+                dot.classList.remove('active');
+            });
+            
+            slides[currentSlide].classList.add('active');
+            document.querySelectorAll('.cert-dot')[currentSlide].classList.add('active');
+            document.getElementById('certCurrent').textContent = currentSlide + 1;
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        // Auto-play slideshow
+        setInterval(function() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }, 3000);
+
+        // Download CV Function
+        function downloadCV() {
+            var link = document.createElement('a');
+            link.href = 'src/KHANYISO VABAZA CV.pdf';
+            link.download = 'Khanyiso_Vabaza_CV.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    var offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        document.getElementById('certTotal').textContent = totalSlides;
+    </script>
+</body>
+</html>
